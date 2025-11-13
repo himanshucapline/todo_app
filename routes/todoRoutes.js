@@ -11,15 +11,26 @@ router.get("/", async (req, res) => {
   }
 });
 
+router.get("/:id", async (req,res) => {
+  try {
+    const {id} = req.params;
+    const todos =  await Todo.getById(id);
+    res.json(todos);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  } 
+});
+
 router.post("/", async (req, res) => {
   try {
-    const { title } = req.body;
-    const newTodo = await Todo.create(title);
+    const { title, description, status } = req.body;
+    const newTodo = await Todo.create(title, description, status);
     res.json(newTodo);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 });
+
 
 router.put("/:id", async (req, res) => {
   try {

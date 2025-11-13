@@ -6,8 +6,8 @@ class Todo {
     return await TodoRepository.getAll();
   }
 
-  static async create(title) {
-    return await TodoRepository.create(title);
+  static async create(title,description,status) {
+    return await TodoRepository.create(title,description,status);
   }
 
   static async update(id, completed) {
@@ -16,6 +16,10 @@ class Todo {
 
   static async delete(id) {
     return await TodoRepository.delete(id);
+  }
+
+  static async getById(id) {
+    return await TodoRepository.getById(id);
   }
 }
 

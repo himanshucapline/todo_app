@@ -1,0 +1,12 @@
+POST http://localhost:3000/todos/
+Content-Type: application/json
+
+{
+    "title": "JWT Authentication",
+    "description": "Implement JWT based auth system",
+    "status": "1"
+}
+
+###
+GET http://localhost:3000/todos/
+
